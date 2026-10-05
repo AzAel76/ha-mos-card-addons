@@ -415,11 +415,3 @@ adopting it.
   custom element names stable (see "Custom element names").
 - Releases go through release-please; don't edit generated changelog
   sections by hand.
-
-## Where I left off
-
-- 0.3.0 released through release-please: detail card pool/disk
-  linkage, cascading picker and disk usage; the kind-title card editor
-  regrouped into collapsible sections.
-- Local dev tooling (`dev/`, a demo dashboard with real device IDs) is
-  gitignored and stays local.
