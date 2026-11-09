@@ -23,6 +23,13 @@ variants, GUI editor)._
 
 ## Installing
 
+**Requirements:** the [ha-mos](https://github.com/anym001/ha-mos)
+integration. Since ha-mos 0.3.4 it ships
+[ha-mos-card](https://github.com/anym001/ha-mos-card) itself, so the
+companion card no longer needs its own HACS install (remove any separate
+copy, as the integration's repair notice says). These add-on cards work
+alongside it either way.
+
 **Via [HACS](https://hacs.xyz) (recommended):**
 
 1. HACS → ⋮ (top right) → **Custom repositories**.
