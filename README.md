@@ -4,7 +4,7 @@ Three Home Assistant Lovelace cards for
 [ha-mos](https://github.com/anym001/ha-mos), the Home Assistant NAS
 integration, and its companion
 [ha-mos-card](https://github.com/anym001/ha-mos-card) — distributed
-together as one HACS plugin:
+together as one Home Assistant Marketplace (formerly HACS) download:
 
 | Card                                                                            | Description                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,21 +26,26 @@ variants, GUI editor)._
 **Requirements:** the [ha-mos](https://github.com/anym001/ha-mos)
 integration. Since ha-mos 0.3.4 it ships
 [ha-mos-card](https://github.com/anym001/ha-mos-card) itself, so the
-companion card no longer needs its own HACS install (remove any separate
+companion card no longer needs its own install (remove any separate
 copy, as the integration's repair notice says). These add-on cards work
 alongside it either way.
 
-**Via [HACS](https://hacs.xyz) (recommended):**
+**Via the [Marketplace](https://www.home-assistant.io/integrations/marketplace/)
+(recommended, Home Assistant 2026.11 or newer):**
 
-1. HACS → ⋮ (top right) → **Custom repositories**.
-2. Add:
-   - **Repository**: `https://github.com/AzAel76/ha-mos-card-addons`
-   - **Type**: `Dashboard`
-3. Find and install **MOS Card Addons** — HACS registers the Lovelace
-   resource for you.
+1. Settings → Marketplace → **Add from link** (top right). Connect your
+   GitHub account if asked; custom repositories need it.
+2. Enter `AzAel76/ha-mos-card-addons` and select **Add**.
+3. Install **MOS Card Addons** — the Marketplace registers the Lovelace
+   resource for you, and new versions appear under Settings → Updates.
 4. Add Card → search "MOS", or YAML `type: custom:mos-kind-title-card` /
    `custom:mos-server-summary-card` / `custom:mos-detail-card`. See each
    card's doc page above for its full configuration reference.
+
+On Home Assistant 2026.10 or older, use [HACS](https://hacs.xyz) instead:
+HACS → ⋮ → **Custom repositories**, add
+`https://github.com/AzAel76/ha-mos-card-addons` with type `Dashboard`, then
+install **MOS Card Addons**.
 
 **Manual install (no auto-updates):**
 
@@ -53,7 +58,7 @@ alongside it either way.
 
 ## Requirements
 
-- Node.js 18+ (for building from source only — a HACS/manual install needs
+- Node.js 18+ (for building from source only — a Marketplace/manual install needs
   no build tooling).
 - The [ha-mos](https://github.com/anym001/ha-mos) integration installed and
   configured in Home Assistant.
