@@ -100,6 +100,7 @@ interface Resolved {
   powerEntity?: string;
   healthyEntity?: string;
   updateAvailableEntity?: string;
+  updateEntity?: string;
   autostartEntity?: string;
   usageEntity?: string;
   freeSpaceEntity?: string;
@@ -164,6 +165,9 @@ export class MosDetailCard extends LitElement {
   @state() private _entities: EntityRegistryEntry[] = [];
   @state() private _registriesLoaded = false;
 
+  /** The update button's own progress, tied to the entity it was pressed for so it can't carry over to another device. */
+  @state() private _updateAction?: { entity: string; phase: "confirm" | "installing" };
+
   private _unsubDevices?: UnsubscribeFunc;
   private _unsubEntities?: UnsubscribeFunc;
   private _resolved?: Resolved;
@@ -206,6 +210,10 @@ export class MosDetailCard extends LitElement {
     this._unsubDevices = undefined;
     this._unsubEntities?.();
     this._unsubEntities = undefined;
+    // A popup reopened later shouldn't still be one tap away from installing.
+    if (this._updateAction?.phase === "confirm") {
+      this._updateAction = undefined;
+    }
   }
 
   protected updated(changed: Map<string, unknown>): void {
@@ -364,6 +372,7 @@ export class MosDetailCard extends LitElement {
       powerEntity: metric(kindDef?.powerMetric),
       healthyEntity: metric(kindDef?.healthyMetric),
       updateAvailableEntity: metric(kindDef?.updateAvailableMetric),
+      updateEntity: metric(kindDef?.updateMetric),
       autostartEntity: metric(kindDef?.autostartMetric),
       usageEntity,
       freeSpaceEntity: metric(kindDef?.freeSpaceMetric),
@@ -469,6 +478,20 @@ export class MosDetailCard extends LitElement {
     this.hass.callService("switch", turningOn ? "turn_on" : "turn_off", { entity_id: entityId });
   }
 
+  private async _installUpdate(entity: string): Promise<void> {
+    const action = { entity, phase: "installing" as const };
+    this._updateAction = action;
+    try {
+      await this.hass.callService("update", "install", { entity_id: entity });
+    } catch {
+      // Home Assistant's own callService already shows the error as a toast.
+    } finally {
+      if (this._updateAction === action) {
+        this._updateAction = undefined;
+      }
+    }
+  }
+
   protected render() {
     if (!this._config || !this.hass) {
       return nothing;
@@ -517,6 +540,7 @@ export class MosDetailCard extends LitElement {
     const showContainers = this._config.show_containers ?? true;
     const showStatus = this._config.show_status ?? true;
     const showPowerToggle = this._config.show_power_toggle ?? true;
+    const showUpdateButton = this._config.show_update_button ?? true;
 
     const cardGestureHandlers = this._cardGesture.handlers((action) => {
       handleAction(this, this.hass, this._config, action);
@@ -542,6 +566,7 @@ export class MosDetailCard extends LitElement {
         }
         ${showContainers ? this._renderContainers(resolved, kindDef) : nothing}
         ${showStatus && kindDef.id !== "pool" ? this._renderStatus(resolved, kindDef) : nothing}
+        ${showUpdateButton && resolved.updateEntity ? this._renderUpdate(resolved.updateEntity) : nothing}
         ${showPowerToggle && resolved.powerEntity ? this._renderPowerToggle(resolved.powerEntity) : nothing}
       </ha-card>
     `;
@@ -1326,6 +1351,44 @@ export class MosDetailCard extends LitElement {
     `;
   }
 
+  /** Renders only while an update is pending or installing. Confirmation is inline rather than a dialog, since this card usually already sits inside a popup. */
+  private _renderUpdate(updateEntity: string) {
+    const stateObj = this.hass.states[updateEntity];
+    const phase = this._updateAction?.entity === updateEntity ? this._updateAction.phase : undefined;
+    // in_progress also covers an install started elsewhere, e.g. from HA's Updates page.
+    const inProgress = stateObj?.attributes.in_progress;
+    const installing = phase === "installing" || inProgress === true || typeof inProgress === "number";
+    if (!installing && stateObj?.state !== "on") {
+      return nothing;
+    }
+    const confirming = !installing && phase === "confirm";
+    // The card's own tap/hold actions listen for pointer events, so those must not reach it from here.
+    const stop = (e: Event) => e.stopPropagation();
+    return html`
+      <div class="update-row" @click=${stop} @pointerdown=${stop} @pointerup=${stop} @pointercancel=${stop}>
+        <ha-icon icon="mdi:package-up"></ha-icon>
+        <span
+          >${installing ? "Updating…" : confirming ? "Install update? This may restart it." : "Update available"}</span
+        >
+        ${
+          installing
+            ? nothing
+            : confirming
+              ? html`
+                  <button @click=${() => (this._updateAction = undefined)}>Cancel</button>
+                  <button class="primary" @click=${() => this._installUpdate(updateEntity)}>Install</button>
+                `
+              : html`<button
+                  class="primary"
+                  @click=${() => (this._updateAction = { entity: updateEntity, phase: "confirm" })}
+                >
+                  Update
+                </button>`
+        }
+      </div>
+    `;
+  }
+
   private _renderPowerToggle(powerEntity: string) {
     const on = isOn(this.hass, powerEntity);
     return html`
@@ -1703,6 +1766,31 @@ export class MosDetailCard extends LitElement {
     }
     .badge.on {
       color: var(--green-color, #43a047);
+    }
+    .update-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+    }
+    .update-row span {
+      font-size: 13px;
+      flex: 1 1 auto;
+    }
+    .update-row button {
+      font: inherit;
+      font-size: 13px;
+      min-height: 32px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      color: var(--primary-text-color);
+      background: var(--secondary-background-color, rgba(127, 127, 127, 0.15));
+    }
+    .update-row button.primary {
+      color: var(--text-primary-color, #fff);
+      background: var(--primary-color);
     }
     .power-toggle {
       display: flex;

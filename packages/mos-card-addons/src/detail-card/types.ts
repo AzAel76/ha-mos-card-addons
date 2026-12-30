@@ -56,6 +56,8 @@ export interface MosDetailCardConfig extends LovelaceCardConfig {
   pool_disk_attributes?: ("model" | "type" | "size" | "power_status" | "smart_warning" | "temperature")[];
   /** A real, interactive power on/off toggle — guest kinds only (docker/compose/lxc/vm). Default true. */
   show_power_toggle?: boolean;
+  /** Docker/Compose only: an "Update" button, shown only while an update is pending, that asks for confirmation before installing it. Needs ha-mos v0.4.0+'s update entities. Default true. No-op for every other kind. */
+  show_update_button?: boolean;
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;

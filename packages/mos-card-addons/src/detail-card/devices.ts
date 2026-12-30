@@ -4,7 +4,7 @@
  * lookup (this card is handed one already-known `device_id` directly rather
  * than discovering children of a chosen server), the structural "is this the
  * MOS server device" test, and this card's own domain-scoped
- * `findMetricEntity` fallback (`sensor.*` + `binary_sensor.*` + `switch.*`).
+ * `findMetricEntity` fallback (`sensor.*` + `binary_sensor.*` + `switch.*` + `update.*`).
  */
 import type { DeviceRegistryEntry, EntityRegistryEntry, MetricDef } from "../shared/devices";
 import { findMetricEntityIn } from "../shared/devices";
@@ -80,5 +80,5 @@ export function findMetricEntity(
   entities: readonly EntityRegistryEntry[],
   metric: MetricDef,
 ): EntityRegistryEntry | undefined {
-  return findMetricEntityIn(entities, metric, ["sensor", "binary_sensor", "switch"]);
+  return findMetricEntityIn(entities, metric, ["sensor", "binary_sensor", "switch", "update"]);
 }

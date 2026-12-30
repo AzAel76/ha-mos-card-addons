@@ -313,9 +313,9 @@ Source layout (`packages/mos-card-addons/src/detail-card/`):
   server kind's temperature view is this card's one need to enumerate a
   device's _children_ rather than working from an already-known
   `device_id`). This card's own `findMetricEntity` wrapper's unique_id-
-  suffix fallback matches `sensor.*` + `binary_sensor.*` + `switch.*` —
-  its power toggle is the only need for a `switch` entity in this
-  package.
+  suffix fallback matches `sensor.*` + `binary_sensor.*` + `switch.*` + `update.*` —
+  its power toggle and update button are the only needs for a `switch` or
+  `update` entity in this package.
 - `gauge.ts`/`sparkline.ts`/`history.ts` — thin facades over their
   `shared/` equivalents, registering this card's own `mos-detail-gauge`/
   `mos-detail-sparkline` tags, parameterized on whichever entity the
