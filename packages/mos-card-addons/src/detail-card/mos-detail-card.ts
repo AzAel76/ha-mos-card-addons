@@ -1281,8 +1281,10 @@ export class MosDetailCard extends LitElement {
     const badges: StatusBadge[] = [];
 
     if (this._isGuest(kindDef)) {
-      if (resolved.healthyEntity) {
-        const healthy = isOn(hass, resolved.healthyEntity);
+      // on = unhealthy (device_class: problem); anything but on/off is no verdict, so no badge.
+      const problem = stateOf(hass, resolved.healthyEntity);
+      if (problem === "on" || problem === "off") {
+        const healthy = problem === "off";
         badges.push({
           icon: healthy ? "mdi:check-circle-outline" : "mdi:alert-circle-outline",
           label: healthy ? "Healthy" : "Unhealthy",

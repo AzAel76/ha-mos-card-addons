@@ -55,6 +55,7 @@ export interface DetailKindDef {
   readonly memoryMetric?: MetricDef;
   /** The `switch.*_power` entity — this card's power toggle. */
   readonly powerMetric?: MetricDef;
+  /** Despite its key, this is a `device_class: problem` binary_sensor: `on` means UNhealthy, `off` healthy, and unknown "no verdict" (e.g. the guest isn't running). */
   readonly healthyMetric?: MetricDef;
   readonly updateAvailableMetric?: MetricDef;
   readonly autostartMetric?: MetricDef;
