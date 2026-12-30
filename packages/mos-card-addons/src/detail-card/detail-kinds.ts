@@ -55,8 +55,11 @@ export interface DetailKindDef {
   readonly memoryMetric?: MetricDef;
   /** The `switch.*_power` entity — this card's power toggle. */
   readonly powerMetric?: MetricDef;
+  /** Despite its key, this is a `device_class: problem` binary_sensor: `on` means UNhealthy, `off` healthy, and unknown "no verdict" (e.g. the guest isn't running). */
   readonly healthyMetric?: MetricDef;
   readonly updateAvailableMetric?: MetricDef;
+  /** The `update.*` entity whose install action upgrades the guest (ha-mos v0.4.0+, and only while its "Enable update entities" option is on). */
+  readonly updateMetric?: MetricDef;
   readonly autostartMetric?: MetricDef;
   /** Docker/Compose only: `state` sensor carries OCI-label attrs (`image_title`/`image_description`/`image_source`, `web_ui_url`, `repo`, `network_mode`). LXC/VM have neither, not being image-based. */
   readonly hasRichAttributes: boolean;
@@ -125,6 +128,7 @@ function guestKind(
     powerMetric: guestMetric("power"),
     healthyMetric: id === "docker" || id === "compose" ? guestMetric("healthy") : undefined,
     updateAvailableMetric: id === "docker" || id === "compose" ? guestMetric("update_available") : undefined,
+    updateMetric: id === "docker" || id === "compose" ? guestMetric("update") : undefined,
     autostartMetric: guestMetric("autostart"),
     hasRichAttributes: id === "docker" || id === "compose",
     hasEntityPicture: true,

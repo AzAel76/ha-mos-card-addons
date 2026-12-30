@@ -187,6 +187,7 @@ show_containers: true # Compose only
 containers_list_style: list # list | chips — Compose only
 show_status: true
 show_power_toggle: true
+show_update_button: true # Docker/Compose only
 cpu_temp_detail_style: bars # bars | grid | history — Server only
 show_hardware_sensors: true # Server only
 show_pool_disks: true # Pool only
@@ -217,6 +218,7 @@ double_tap_action:
 | `containers_list_style`                            | Compose only: `list` (default, one row per container) or `chips` (wrapped pills)                                                                                                                |
 | `show_status`                                      | Health/update/autostart/SMART-warning badges, kind-permitting, default `true`. No-op for the pool kind (see `show_stats`)                                                                       |
 | `show_power_toggle`                                | A real on/off toggle — guest kinds only (docker/compose/lxc/vm), default `true`                                                                                                                 |
+| `show_update_button`                               | Docker/Compose only: an Update button while an update is pending, default `true`. Asks for confirmation, then installs it. Needs `ha-mos` v0.4.0+ with "Enable update entities" on              |
 | `cpu_temp_detail_style`                            | Server only: `bars` (default, one horizontal bar per reading), `grid` (a small gauge per reading), or `history` (CPU Main as a gauge + labeled sparkline, every other reading as a plain value) |
 | `show_hardware_sensors`                            | Server only: the "System" group of generic hardware-sensor readings, default `true` — see Known limitations below                                                                               |
 | `show_pool_disks`                                  | Pool only: show the disks actually backing this pool under its gauge, default `true`                                                                                                            |

@@ -51,6 +51,7 @@ const FIELD_LABELS: Readonly<Record<string, string>> = {
   containers_list_style: "Container list style",
   show_status: "Show status badges",
   show_power_toggle: "Show power toggle",
+  show_update_button: "Show update button",
   cpu_temp_detail_style: "Temperature layout",
   show_hardware_sensors: "Show hardware sensors (System group)",
   show_pool_disks: "Show member/parity disks",
@@ -279,6 +280,8 @@ export class MosDetailCardEditor extends LitElement implements LovelaceCardEdito
       ...(!isPool ? [{ name: "show_status", selector: { boolean: {} } }] : []),
       // Guest kinds only — no power toggle exists for pool/disk/server.
       ...(isGuest ? [{ name: "show_power_toggle", selector: { boolean: {} } }] : []),
+      // Docker/Compose only — ha-mos has no update entity for LXC/VM.
+      ...(kind === "docker" || kind === "compose" ? [{ name: "show_update_button", selector: { boolean: {} } }] : []),
       // Disk has no history-capable metric at all (see docs) — the whole
       // group is skipped rather than shown empty/no-op.
       ...(!isDisk
@@ -435,6 +438,7 @@ export class MosDetailCardEditor extends LitElement implements LovelaceCardEdito
       containers_list_style: "list",
       show_status: true,
       show_power_toggle: true,
+      show_update_button: true,
       cpu_temp_detail_style: "bars",
       show_hardware_sensors: true,
       show_pool_disks: true,
