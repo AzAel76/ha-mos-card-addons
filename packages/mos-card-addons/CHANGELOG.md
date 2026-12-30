@@ -11,6 +11,18 @@ Prior to 0.2.0, the three cards here shipped as independent packages
 with its own version and changelog — archived under
 [docs/archive/](docs/archive/) for history.
 
+## [0.3.1](https://github.com/AzAel76/ha-mos-card-addons/compare/mos-card-addons-v0.3.0...mos-card-addons-v0.3.1) (2026-12-30)
+
+
+### Features
+
+* **detail-card:** add an update button for docker and compose ([14bc619](https://github.com/AzAel76/ha-mos-card-addons/commit/14bc619fb6667a3baacf3563543d7132a0ed942e))
+
+
+### Bug Fixes
+
+* **detail-card:** show the health badge the right way round ([53d453a](https://github.com/AzAel76/ha-mos-card-addons/commit/53d453ac6695dc073eecf6ecc2881f278c415a18))
+
 ## [0.3.0](https://github.com/AzAel76/ha-mos-card-addons/compare/mos-card-addons-v0.2.0...mos-card-addons-v0.3.0) (2026-09-15)
 
 
